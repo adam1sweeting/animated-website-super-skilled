@@ -1,0 +1,442 @@
+==============================================================
+SITE: MeloSea
+==============================================================
+
+ROLE / CONTEXT
+--------------
+Role: You are Creative Director for MeloSea, an immersive music discovery
+website. You have commissioned a talented web designer to build the MeloSea
+website.
+
+Context: MeloSea is built around a single sustained metaphor — the ocean.
+As a visitor scrolls down the page, they descend through the water column.
+The visual environment transitions continuously from pale, sunlit shallows at
+the top to dark, pressurized midnight-navy at the bottom. Music
+recommendations mirror this descent: light piano and study instrumentals near
+the surface give way to increasingly layered, orchestral, and ethereal
+soundscapes in the deep. The water surface itself is rendered just beneath
+the navigation bar as an animated visual element — the first thing the visitor
+sees after the nav is gently moving water.
+
+There are no named characters. The page itself — the descent — is the
+protagonist.
+
+BUILD STACK
+-----------
+1. Stitch (layout generation)
+2. UI UX Pro Max (style / palette / typography selection)
+3. Firecrawl (reference scrape)
+4. Magic / 21st.dev (marketing blocks)
+5. Nano Banana 2 (hero + section imagery)
+6. Brand skill (voice + messaging)
+7. Design skill (logo, icons, OG image)
+8. Design System skill (token architecture)
+9. UI Styling skill (shadcn/ui interactive components)
+
+
+PURPOSE
+-------
+A music discovery and recommendation website where visitors explore curated
+instrumental tracks organized by emotional and sonic "depth" — from airy
+piano and study compositions at the surface to expansive orchestral and
+ethereal works in the deep. Music cards link out to tracks and optionally
+expand an inline embed player on click.
+
+
+==============================================================
+STEP 2 — BRAND VOICE (for `brand` skill)
+==============================================================
+
+Voice archetype: The Calm Navigator — a serene, unhurried guide who leads
+you gently through the water without rushing or overpromising. Speaks like
+still water: clear, cool, and measured. Never performs wonder — lets the
+depth speak for itself.
+
+Tone dimensions (scale 1–5):
+- Formal ↔ Casual:        3 (balanced — neither stiff nor chatty)
+- Serious ↔ Playful:      2 (mostly earnest, with quiet moments of wonder)
+- Reserved ↔ Expressive:  3 (evocative but never overwrought)
+- Modern ↔ Timeless:      4 (timeless — water has no era)
+
+Voice rules:
+- Use water and depth metaphors naturally: "surface," "drift," "descend,"
+  "current," "fathom," "pressure," "stillness," "submerge." Never stack
+  more than one per paragraph.
+- Second person ("you," "your ears") — never "users," "listeners," or
+  "visitors."
+- Copy cadence mirrors breathing. Write in short, declarative sentences
+  separated by white space — not long paragraphs. Think: "The water
+  changes here. So does the music." Never more than three sentences
+  before a visual break.
+- No hype. This is discovery, not marketing. The music is not "incredible"
+  or "amazing" — it simply is.
+- Key section intros should feel like the reference site's opening lines:
+  direct, unhurried, quietly profound. Lead with a fact or sensation,
+  follow with an implication.
+
+Words to use:   surface, depth, drift, descend, current, stillness,
+                fathom, submerge, resonant, vast, breathe, open, quiet
+Words to avoid: banger, playlist, algorithm, curated (overused), premium,
+                viral, hits, trending, synergy, solutions, world-class
+
+Messaging framework:
+- Tagline (≤7 words):        "Dive deeper. Let the music find you."
+- Value prop (≤20 words):    "Scroll from sunlit shallows to the silent
+                              deep — music that mirrors every depth of
+                              feeling."
+- Key phrases (3–5):          "Surface sounds," "Drift deeper," "The deep
+                              awaits," "Let the current carry you,"
+                              "Where the music has no floor"
+
+
+==============================================================
+STEP 3 — DESIGN SYSTEM (for `ui-ux-pro-max` + `design-system`)
+==============================================================
+
+Style keywords:   fluid, immersive, cool-toned, tranquil, editorial,
+                  depth-driven, minimal, gradient-rich, glassmorphic
+
+Preferred style direction: Oceanic depth gradientism — the entire page is
+a single continuous descent. No hard section breaks; backgrounds bleed
+seamlessly from pale sky-blue at the top to near-black navy at the bottom
+via a full-page scroll-linked gradient. Cards and UI elements use
+glassmorphism in the shallow sections (frosted, translucent, light borders)
+and darken or solidify toward the deep. Typography and interactive elements
+shift from airy/light-weight near the surface to luminous/bolder in the
+deep, as if adjusted for low-light conditions.
+
+COLOR SYSTEM (semantic roles — let ui-ux-pro-max pick the exact 161-palette
+entries that match these roles):
+- Primary:         sky blue (sunlit surface water)
+- Secondary:       midnight navy (the deep ocean floor)
+- Tertiary:        deep teal (mid-water transition zone)
+- Accent:          soft bioluminescent aqua (interactive glows, CTAs)
+- Surface-base:    pale ice blue / near-white (shallowest backgrounds)
+- Surface-raised:  frosted blue-white, semi-transparent (glass cards)
+- Ink:             deep navy (NOT pure black — for maximum legibility on
+                   both light and dark backgrounds)
+- Success/info:    soft aqua-green / pale cyan from the palette
+
+Contrast requirement: WCAG AA minimum, AAA preferred for body copy.
+Special attention: ensure body text on the darkest deep-ocean sections
+maintains sufficient contrast using light ink variants or the accent.
+
+TYPOGRAPHY (let ui-ux-pro-max pick from the 57 pairings, matching this
+direction):
+- Display:   a fluid, organic serif or elegant thin-weight display face
+             that evokes water's natural curves — NOT a geometric grotesque,
+             NOT blackletter, NOT condensed. Should feel like it drifts
+             slightly on the page.
+- Body:      clean, open humanist sans-serif with generous letter-spacing;
+             16–18px base; feels like breathing room between words
+- Accent:    an ultra-light italic for depth labels, section markers, and
+             pull-quotes only
+- Type scale: 1.250 (major third) modular scale
+- Line height: 1.6 body, 1.2 display
+
+SPACING & LAYOUT:
+- Spacing scale (4px base): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128
+- Container max-width: 1280px
+- Grid: 12-col desktop, 8-col tablet, 4-col mobile
+- Section vertical rhythm: 112px desktop / 72px tablet / 56px mobile
+  (generous — the page should feel like open water between sections)
+
+RADII:
+- sm 6px  |  md 12px  |  lg 20px  |  xl 28px  |  pill 9999px
+Default card radius: lg. Buttons: pill.
+
+ELEVATION (depth-indexed — surface to deep):
+- Shallow cards  backdrop-filter blur(12px), bg rgba(255,255,255,0.12),
+                 border rgba(255,255,255,0.25)
+- Mid-depth cards backdrop-filter blur(6px), bg rgba(10,30,60,0.45),
+                 border rgba(255,255,255,0.08)
+- Deep cards     solid bg (deep navy token), border glow
+                 rgba(accent / 0.15), no blur
+
+MOTION LANGUAGE:
+- Easing:     cubic-bezier(0.25, 0.46, 0.45, 0.94) — smooth deceleration,
+              like drifting in a current
+- Durations:  micro 120ms, standard 280ms, expressive 500ms, hero 800ms
+- Stagger:    60ms between siblings on scroll-reveal (gentle drift-in)
+- Hover:      cards lift 3px, shadow deepens, 220ms; embed-trigger button
+              emits soft aqua glow (box-shadow pulse, 600ms)
+- Hero wave:  animated CSS sinusoidal SVG wave below nav; continuous,
+              slow, looping — period ~4s, amplitude subtle
+- Scroll-based: page background gradient interpolates from sky-blue to
+              midnight navy across full scrollHeight (JS CSS variable)
+- Depth HUD:  depth value, temperature, and discovery-progress % update
+              in real time as the user scrolls; values animate via
+              counter interpolation (no jump cuts), 200ms per tick
+- Breathing animation (entry gate): Inhale/Exhale prompt synced to the
+              hero wave cycle — text pulses opacity in time with the
+              wave period (~4s), guiding the user to breathe before
+              clicking through to the main experience
+- Loading counter: 0→100% numerical loader on the entry screen;
+              increments with an ease-out curve, 1.8s total
+- Embed reveal: inline card expansion or modal slide-up, 350ms with
+              blur-fade entrance
+- prefers-reduced-motion: all transform/opacity transitions collapse to
+  opacity only at 200ms; wave and breathing animations pause; HUD
+  counter updates are instant (no interpolation)
+
+
+==============================================================
+STEP 4 — REFERENCE SCRAPE (for Firecrawl)
+==============================================================
+Reference URL: https://www.bluemarinefoundation.com/the-sea-we-breathe/
+
+Borrow: the loading/entry screen with a percentage counter before the
+experience begins; the audio-enable prompt ("We use audio to enhance your
+experience") — adapted for MeloSea as a music-consent gate; the live
+ambient HUD that shows depth, temperature, and discovery progress as the
+user scrolls; the Inhale/Exhale breathing animation synced to the wave
+motion; full-bleed cinematic section layout with text overlaid directly
+on imagery; the spare, declarative copy cadence (short sentences, almost
+breath-paced, no filler); the minimal floating nav with translucent
+background; and the "Dive Deeper" CTA style applied to MeloSea's
+depth-tier transitions.
+Avoid: the conservation/mission-statement framing and any environmental
+advocacy language that does not belong in a music discovery context; the
+multi-language switcher; the project-spotlight card structure (MeloSea
+uses music cards, not project cards).
+
+
+==============================================================
+STEP 5 — SECTIONS & LAYOUT (for Stitch)
+==============================================================
+Section order and goal:
+
+0. Entry Screen    — full-screen loading gate: MeloSea wordmark centered,
+                     0→100% counter, then audio-consent prompt ("Sound
+                     makes this experience. Enable it?") with Accept /
+                     Skip options; "Let's Begin" CTA fades in at 100%;
+                     entire screen fades out on click, revealing the page
+1. Hero            — MeloSea logo, tagline, animated water-surface SVG
+                     wave just below the nav bar, Inhale/Exhale breathing
+                     prompt synced to the wave, single scroll CTA
+                     ("Begin Your Descent"); persistent depth HUD appears
+                     (top-right or bottom-left corner): Depth 0m / Temp
+                     20°c / Discovery 0%
+2. About           — full-bleed cinematic section; spare copy explaining
+                     the depth metaphor in 3–4 short declarative lines;
+                     how the page works; what changes as you scroll deeper
+3. Shallow Waters  — depth label "~ 20 m"; piano instrumentals and study
+                     music; airy glassmorphic cards on a sunlit underwater
+                     bg; HUD updates to ~20m as this section enters view;
+                     music cards with title, artist, mood tags, and
+                     "Dive In" embed-trigger button
+4. Mid-Depth       — depth label "~ 200 m"; more textured, layered
+                     instrumentals; teal ambient bg; cards darken; HUD
+                     updates to ~200m; same card structure as section 3
+5. The Deep        — depth label "200 m +"; orchestral, cinematic,
+                     ethereal; near-dark full-bleed bg with bioluminescent
+                     accents; HUD updates to 200m+, Discovery near 100%;
+                     solid dark cards with glow borders
+6. FAQ             — accordion, 6–8 questions (how are tracks chosen?
+                     can I suggest music? what are the depth tiers? do
+                     embeds autoplay? etc.)
+7. Contact         — form (name, email, message, topic select:
+                     "Suggest a Track" / "Report an Issue" / "Say Hello"),
+                     brief closing line, social links
+
+Hero 21st.dev prompt:
+  "An immersive entry and hero sequence for a music discovery website themed
+  around the ocean. Entry screen: full-screen dark navy, centered wordmark,
+  minimal percentage counter loading to 100%, audio-consent prompt, then a
+  'Let's Begin' CTA. Hero after entry: pale sky-blue background, full-width
+  animated sinusoidal wave SVG below a translucent floating nav bar, centered
+  elegant display headline, short tagline subtitle, an Inhale/Exhale breathing
+  text pulsing in sync with the wave, a scroll-down CTA, and a persistent
+  ambient HUD in one corner showing Depth / Temp / Discovery Progress. Calm,
+  editorial, cinematic — no clutter."
+
+
+==============================================================
+STEP 6 — IMAGERY (for Nano Banana 2, with fallback tiers)
+==============================================================
+Global art direction: cinematic, full-bleed underwater photography — real
+photography preferred over illustration for all section backgrounds, in
+keeping with the reference site's approach. Depth-matched lighting across
+all sections: shallow imagery uses dappled sunlight refracting through
+water from above; mid-depth uses diffused teal-green ambient light with
+soft suspended particles; deep imagery uses near-total darkness with faint
+bioluminescent glow as the only light source. No text in images. No human
+faces. Images are full-viewport-height and serve as the environment that
+copy and cards float over — they are the world, not decoration. Consistent
+cool palette bound to Step 3 tokens throughout.
+
+Fallback art direction (if Nano Banana 2 is unavailable): abstract fluid
+art — flowing gradient washes, ink-dissolving-in-water compositions,
+and soft geometric wave patterns. Maintain the depth-indexed color system
+from Step 3 strictly. Do not fall back to stock photography clichés (no
+headphones on white backgrounds, no piano-key close-ups, no music-note
+clip art).
+
+Third-party SVG (Tier 4 — undraw.co / Storyset / Blush only): royalty-free
+license required. CC0 preferred; CC-BY acceptable if attribution lands in
+the footer credits line.
+
+Aspect ratios:
+- Hero:        16:9 (2560×1440 export)
+- About:       4:3
+- Music cards: 1:1 (abstract mood art sized as album-art thumbnails)
+- Section bgs: full-bleed, exact viewport height per section
+- OG/social:   1200×630
+
+Per-image prompts:
+- Hero         — looking up from just beneath a perfectly still ocean
+                 surface; soft light refracts into wide rays; no subjects;
+                 pale blue-white tones; serene and infinite
+- About        — a single vertical frame showing the full water column
+                 from sunlit surface to near-dark deep, the gradient
+                 color shift visible across the frame, no subjects
+- Shallow      — sunlit shallow water, sandy floor just visible below,
+                 calm surface ripples overhead, warm blue-white light,
+                 open and airy
+- Mid-Depth    — intermediate ocean depth; cooler teal-green tones; soft
+                 suspended particles in the water; no visible floor or
+                 surface; quiet
+- The Deep     — near-total darkness; faint bioluminescent glow at edges;
+                 vast silence implied; deep midnight navy; nothing else
+- Card art     — abstract mood thumbnails per tier: soft pastel watercolor
+                 washes for Shallow, muted teal ink dissolves for
+                 Mid-Depth, deep indigo-black with faint glowing particles
+                 for The Deep
+
+
+==============================================================
+STEP 7 — BRAND ASSETS (for `design` skill)
+==============================================================
+
+LOGO brief:
+- Concept:    a stylized wave that doubles as a sound waveform — the
+              wave's peaks suggest both ocean swells and audio amplitude
+              simultaneously. Clean, minimal, SVG-native. No literal
+              music notes, no anchors, no fish.
+- Wordmark:   "MeloSea" in the display typeface from Step 3. "Melo" in
+              a lighter weight, "Sea" in a slightly heavier weight or
+              rendered in the bioluminescent accent color.
+- Variants:   primary (full), icon-only (wave/waveform mark),
+              monochrome, inverse (for use on deep-section dark bgs).
+- Export:     SVG (primary), PNG @ 2x, favicon 32/48/180px.
+
+ICON SET (SVG, consistent stroke 1.5px, rounded caps, radius-matched to
+Step 3's lg radius where filled):
+- wave          (Hero / branding)
+- anchor        (About / depth concept)
+- music-note    (general music, fallback)
+- headphones    (embed player trigger)
+- depth-gauge   (depth-tier labels + HUD)
+- compass       (discovery / navigation)
+- ripple        (Shallow Waters section)
+- layers        (Mid-Depth section)
+- abyss-circle  (The Deep section)
+- question-wave (FAQ)
+- envelope-wave (Contact)
+- lungs / wave-breath (Inhale/Exhale entry gate)
+
+OG / SOCIAL CARD (1200×630):
+- Logo top-left, tagline centered, deep-ocean hero image right-60%.
+- Background: full-bleed ocean gradient from Step 3.
+- Safe-area padding 64px.
+- Wordmark in inverse variant over the dark right panel.
+
+
+==============================================================
+STEP 8 — INTERACTIVE COMPONENTS (for `ui-styling` / shadcn)
+==============================================================
+
+Required shadcn/ui primitives:
+- Card            (music recommendation cards, all three depth tiers)
+- Dialog          (click-to-embed music player modal / inline expand)
+- Accordion       (FAQ)
+- Form + Input    (Contact/Feedback form with Zod validation)
+- Select          (Contact topic dropdown)
+- Badge           (depth tier labels: "Shallow" / "Mid-Depth" / "The
+                   Deep"; genre/mood tags per card)
+- Toast           (form-submit confirmation)
+- Tooltip         (track details, genre info, depth indicators on hover)
+- Tabs            (optional: mood filter within a depth tier)
+- Progress        (loading counter on entry screen: 0→100%)
+
+Custom components (not in shadcn — must be hand-authored):
+- Entry screen overlay (full-screen loading gate with counter + audio
+  consent; fades out on CTA click; z-index above everything)
+- Depth HUD (fixed-position ambient readout: Depth / Temp / Discovery %;
+  updates scroll-linked; styled as a minimal monospaced terminal-style
+  widget in the accent color; semi-transparent background)
+- Breathing prompt (Inhale / Exhale text synced to wave animation;
+  opacity-keyed to wave phase; lives in the hero section only)
+
+Interaction states required on every interactive element:
+default, hover, active, focus-visible, disabled, loading.
+
+Focus-visible: 2px bioluminescent accent-color ring, 2px offset, matches
+Step 3 radius.
+
+Embed trigger ("Dive In" button): on hover, a soft aqua glow radiates
+outward via box-shadow pulse animation, 600ms ease-in-out loop. On click,
+the card expands inline or a Dialog opens with the embedded player —
+no autoplay; user initiates playback manually.
+
+Card depth theming: cards in each tier MUST visually match their section
+environment (glass/light for Shallow, semi-dark for Mid-Depth, solid dark
+with glow borders for The Deep). Do not use the same card variant across
+all three tiers.
+
+
+==============================================================
+STEP 9 — ASSEMBLE & ANIMATE (final index.html)
+==============================================================
+
+RESPONSIVE BREAKPOINTS: 640 (sm), 1024 (lg), 1280 (xl). Mobile-first.
+
+PERFORMANCE BUDGET:
+- LCP  < 2.5s
+- CLS  < 0.05
+- Lazy-load below-the-fold imagery (loading="lazy", decoding="async").
+- Use srcset for hero and section background images.
+- Scroll-linked gradient: update CSS variable on scroll via
+  requestAnimationFrame — do not trigger layout or paint on every frame.
+
+SEO / META:
+- <title>MeloSea — Dive Deeper. Let the Music Find You.</title>
+- meta description: value prop from Step 2 (≤155 chars)
+- OG tags: og:title, og:description, og:image (Step 7 card), og:type=website
+- Twitter card: summary_large_image
+- JSON-LD: WebSite schema with name, url, and description
+
+ACCESSIBILITY:
+- Landmark regions: header, nav, main, footer, section[aria-label]
+- Skip-to-content link
+- Alt text on every image (descriptive, not decorative placeholders)
+- prefers-reduced-motion honored (see Step 3 motion rules — wave pauses,
+  gradient transition removed, only opacity changes remain)
+- Tap targets ≥ 44×44px on mobile
+- Form labels always visible (no placeholder-only labels)
+- Embed Dialog: focus trapped inside while open; Escape closes; focus
+  returns to trigger on close
+
+ANIMATION ON ASSEMBLY:
+- Entry counter:     0→100% ease-out, 1.8s; "Let's Begin" CTA fades in
+                     at 100%; full screen fades out on click
+- Audio consent:     slides up after counter completes, fades out on
+                     either response before revealing the hero
+- Hero wave:         continuous CSS sinusoidal SVG loop, ~4s period,
+                     subtle amplitude, pauses under prefers-reduced-motion
+- Breathing prompt:  "Inhale" fades in as wave crests, "Exhale" as wave
+                     troughs — opacity keyed to wave animation phase
+- Hero title:        fade+rise 800ms, per-word 80ms stagger; begins after
+                     entry screen has fully faded
+- Depth HUD:         appears on hero entry; depth / temp / progress values
+                     interpolate smoothly to new values on scroll (200ms
+                     counter tween per update); monospaced typeface
+- Scroll gradient:   JS interpolates --page-bg CSS variable from sky-blue
+                     to midnight navy across full scrollHeight
+- Section reveals:   IntersectionObserver, threshold 0.12, once:true,
+                     60ms sibling stagger, drift-up 20px
+- Card hover:        lift 3px, shadow deepens, 220ms
+- Embed button:      aqua glow pulse on hover, 600ms loop
+- Dialog open:       slide-up 350ms + blur-fade from 0 → clear
+- Accordion:         height transition 260ms + icon rotate 180° at 200ms
+- Depth badge:       subtle shimmer/glow on first reveal per section

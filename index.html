@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<!-- build-provenance
+  pipeline: /animated-website
+  generated-at: 2026-04-21T00:00:00Z
+  brief-source: brief.txt
+  mcp:
+    stitch: fired
+    firecrawl: fired
+    magic: skipped
+  skills:
+    brand: fired
+    ui-ux-pro-max: fired
+    design-system: fired
+    design: fell-back
+    ui-styling: fell-back
+    nano-banana-2: fell-back
+  images:
+    hero: tier-3
+    about: tier-3
+    shallow: tier-3
+    mid-depth: tier-3
+    deep: tier-3
+    card-art-shallow: tier-3
+    card-art-mid: tier-3
+    card-art-deep: tier-3
+    og-card: tier-3
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeloSea — Dive Deeper. Let the Music Find You.</title>
+<meta name="description" content="Scroll from sunlit shallows to the silent deep — music that mirrors every depth of feeling.">
+<meta property="og:title" content="MeloSea — Dive Deeper. Let the Music Find You.">
+<meta property="og:description" content="Scroll from sunlit shallows to the silent deep — music that mirrors every depth of feeling.">
+<meta property="og:image" content="assets/og-card.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://melosea.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MeloSea — Dive Deeper. Let the Music Find You.">
+<meta name="twitter:description" content="Scroll from sunlit shallows to the silent deep — music that mirrors every depth of feeling.">
+<meta name="twitter:image" content="assets/og-card.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MeloSea","url":"https://melosea.com","description":"Scroll from sunlit shallows to the silent deep — music that mirrors every depth of feeling."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+/* =====================================================
+   MELOSEA DESIGN TOKENS — Three-layer token system
+   ===================================================== */
+:root{
+  /* Primitive */
+  --prim-sky-100:#E0F4FB;--prim-sky-200:#BAE6FD;--prim-sky-400:#38BDF8;
+  --prim-cyan-500:#06B6D4;--prim-teal-600:#0891B2;--prim-teal-700:#0E6B8A;
+  --prim-navy-800:#0C2340;--prim-navy-900:#0A1628;--prim-navy-950:#050F26;
+  --prim-aqua:#4CF0D4;--prim-white:#FFFFFF;--prim-ink:#0F172A;
+  /* Semantic */
+  --color-primary:var(--prim-teal-600);--color-secondary:var(--prim-navy-950);
+  --color-tertiary:var(--prim-teal-700);--color-accent:var(--prim-aqua);
+  --color-surface-base:var(--prim-sky-100);
+  --color-ink-dark:var(--prim-ink);--color-ink-light:var(--prim-white);
+  --color-ink-muted:rgba(255,255,255,.65);--color-ink-subtle:rgba(255,255,255,.38);
+  --color-border-light:rgba(255,255,255,.25);--color-border-mid:rgba(255,255,255,.08);
+  --color-border-deep:rgba(76,240,212,.15);
+  /* Typography */
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  /* Type scale — major third 1.250 from 16px */
+  --type-sm:12.8px;--type-base:16px;--type-md:20px;--type-lg:25px;
+  --type-xl:31.25px;--type-2xl:39.06px;--type-3xl:48.83px;--type-4xl:61.04px;
+  /* Spacing (4px base) */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-6:24px;
+  --sp-8:32px;--sp-12:48px;--sp-16:64px;--sp-24:96px;--sp-32:128px;
+  /* Radii */
+  --r-sm:6px;--r-md:12px;--r-lg:20px;--r-xl:28px;--r-pill:9999px;
+  /* Motion */
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --dur-micro:120ms;--dur-std:280ms;--dur-expr:500ms;--dur-hero:800ms;
+  /* Wave */
+  --wave-dur:4s;
+  /* Component */
+  --card-shallow-bg:rgba(255,255,255,.14);
+  --card-mid-bg:rgba(10,30,60,.50);--card-deep-bg:var(--prim-navy-900);
+  --nav-bg:rgba(5,15,38,.4);--hud-bg:rgba(5,15,38,.78);
+}
+@media(prefers-reduced-motion:reduce){
+  :root{--wave-dur:9999s;--dur-micro:200ms;--dur-std:200ms;--dur-expr:200ms;--dur-hero:200ms;}
+  *{animation-duration:200ms!important;transition-duration:200ms!important;}
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+/* Full-page gradient — straight shift top to bottom of entire document */
+html{
+  scroll-behavior:smooth;
+  background:linear-gradient(to bottom,
+    #E0F4FB 0%,#BAE6FD 10%,#38BDF8 24%,
+    #0891B2 40%,#0E6B8A 56%,
+    #0C2340 73%,#0A1628 87%,#050F26 100%);
+  min-height:100%;
+}
+body{
+  font-family:var(--font-body);font-size:16px;line-height:1.6;
+  letter-spacing:.02em;color:var(--color-ink-dark);
+  background:transparent;overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.2;font-weight:800;}
+/* Scroll-reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity var(--dur-expr) var(--ease),transform var(--dur-expr) var(--ease);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;border-radius:var(--r-sm);}
+
+/* ===== ENTRY OVERLAY ===== */
+@keyframes entryPulse{0%,100%{opacity:0.7;}50%{opacity:1;}}
+#entry-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(76,240,212,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 48%, rgba(14,107,138,0.50) 0%, rgba(12,35,64,0.80) 42%, #050F26 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:40px;transition:opacity 1400ms var(--ease);
+}
+#entry-overlay.fade-out{opacity:0;pointer-events:none;}
+
+.entry-wordmark{
+  font-family:var(--font-display);
+  font-size:clamp(40px,8vw,80px);font-weight:700;
+  letter-spacing:.12em;color:var(--prim-white);
+  animation:entryPulse 4s var(--ease) infinite;
+}
+.entry-wordmark span{color:var(--color-accent);font-weight:800;}
+
+.entry-status{display:none;}
+.entry-counter{
+  font-family:var(--font-mono);font-size:22px;font-weight:400;
+  color:rgba(255,255,255,0.35);letter-spacing:.08em;text-align:center;
+}
+.entry-progress-bar{
+  width:180px;height:2px;background:rgba(255,255,255,.08);
+  border-radius:var(--r-pill);overflow:hidden;margin:10px auto 0;
+}
+.entry-progress-fill{
+  height:100%;
+  background:linear-gradient(to right, rgba(76,240,212,0.5), var(--color-accent));
+  border-radius:var(--r-pill);width:0%;transition:width 50ms linear;
+  box-shadow:0 0 8px rgba(76,240,212,0.6);
+}
+.audio-consent{
+  text-align:center;opacity:0;transform:translateY(14px);
+  transition:opacity 700ms var(--ease),transform 700ms var(--ease);
+  pointer-events:none;
+}
+.audio-consent.show{opacity:1;transform:translateY(0);pointer-events:all;}
+.btn-divein{
+  padding:14px 44px;border-radius:var(--r-pill);font-family:var(--font-body);
+  font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  border:none;cursor:pointer;background:var(--color-accent);color:var(--prim-navy-950);
+  transition:transform var(--dur-std) var(--ease),box-shadow var(--dur-std) var(--ease);
+  box-shadow:0 0 24px rgba(76,240,212,0.25);
+}
+.btn-divein:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(76,240,212,0.45);}
+
+/* ===== DEPTH HUD ===== */
+#depth-hud{
+  position:fixed;bottom:28px;left:28px;z-index:100;
+  padding:14px 18px;background:var(--hud-bg);
+  border:1px solid rgba(76,240,212,.22);border-radius:var(--r-md);
+  backdrop-filter:blur(8px);opacity:0;
+  transition:opacity var(--dur-expr) var(--ease);
+}
+#depth-hud.show{opacity:1;}
+.hud-row{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;
+  color:var(--color-accent);line-height:1.9;white-space:nowrap;
+}
+.hud-lbl{color:rgba(76,240,212,.5);margin-right:6px;}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:18px 48px;display:flex;align-items:center;justify-content:space-between;
+  background:var(--nav-bg);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  opacity:0;transition:opacity 900ms var(--ease);
+}
+nav.visible{opacity:1;}
+.nav-logo{
+  font-family:var(--font-display);font-size:22px;font-weight:300;
+  letter-spacing:.1em;color:var(--prim-white);text-decoration:none;
+}
+.nav-logo span{color:var(--color-accent);font-weight:600;}
+.nav-logo .nav-note{color:var(--color-accent);font-weight:400;font-size:18px;margin-left:3px;opacity:.85;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  font-family:var(--font-body);font-size:12px;font-weight:400;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--color-ink-muted);text-decoration:none;
+  transition:color var(--dur-std);
+}
+.nav-links a:hover{color:var(--prim-white);}
+@media(max-width:640px){nav{padding:16px 20px;}.nav-links{display:none;}}
+
+/* ===== FLOATING MUSIC NOTES ===== */
+@keyframes noteFloat{
+  0%{transform:translateY(0) rotate(-8deg);opacity:0;}
+  12%{opacity:1;}
+  88%{opacity:1;}
+  100%{transform:translateY(-70px) rotate(8deg);opacity:0;}
+}
+.mnote{
+  position:absolute;pointer-events:none;user-select:none;
+  font-family:var(--font-display);line-height:1;
+  animation:noteFloat linear infinite;
+  will-change:transform,opacity;
+}
+
+/* ===== LAYOUT ===== */
+section{position:relative;padding:112px 0;}
+@media(max-width:1024px){section{padding:72px 0;}}
+@media(max-width:640px){section{padding:56px 0;}}
+.container{max-width:1280px;margin:0 auto;padding:0 48px;}
+@media(max-width:640px){.container{padding:0 20px;}}
+.content-col{max-width:760px;margin:0 auto;}
+
+/* ===== HERO ===== */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding-top:80px;
+}
+.hero-bg-svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;}
+.hero-content{text-align:center;z-index:1;padding:0 24px;max-width:840px;opacity:0;transition:opacity 900ms var(--ease);}
+.hero-content.visible{opacity:1;}
+.hero-title{
+  font-family:var(--font-display);font-size:clamp(56px,9vw,100px);
+  font-weight:900;color:var(--prim-ink);letter-spacing:-.02em;
+  opacity:0;transform:translateY(24px);
+  animation:fadeUp var(--dur-hero) var(--ease) .3s forwards;
+}
+.hero-sub{
+  font-family:var(--font-display);font-size:clamp(18px,2.8vw,28px);
+  font-weight:600;color:var(--prim-teal-700);
+  margin-top:12px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp var(--dur-hero) var(--ease) .55s forwards;
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+.breathing{
+  position:relative;height:24px;margin-top:28px;
+  font-family:var(--font-display);font-size:13px;font-style:italic;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--prim-teal-600);
+  opacity:0;animation:fadeUp var(--dur-hero) var(--ease) .9s forwards;
+}
+.breathe-in,.breathe-out{
+  position:absolute;left:50%;transform:translateX(-50%);
+  white-space:nowrap;
+}
+.breathe-in{animation:bIn var(--wave-dur) ease-in-out infinite;}
+.breathe-out{animation:bOut var(--wave-dur) ease-in-out infinite;}
+@keyframes bIn{0%,48%,100%{opacity:0;}8%,42%{opacity:1;}}
+@keyframes bOut{0%,52%,100%{opacity:0;}60%,94%{opacity:1;}}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 36px;border-radius:var(--r-pill);
+  background:var(--color-accent);color:var(--prim-navy-950);
+  font-family:var(--font-body);font-size:13px;font-weight:500;
+  letter-spacing:.1em;text-decoration:none;border:none;cursor:pointer;
+  margin-top:36px;
+  opacity:0;animation:fadeUp var(--dur-hero) var(--ease) 1.2s forwards;
+  transition:transform var(--dur-std) var(--ease),box-shadow var(--dur-std) var(--ease);
+}
+.btn-cta:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(76,240,212,.35);}
+/* Wave strip */
+.wave-strip{
+  position:absolute;bottom:0;left:0;right:0;
+  height:80px;overflow:hidden;
+}
+.wave-anim{
+  display:block;width:200%;
+  animation:waveSlide var(--wave-dur) linear infinite;
+}
+@keyframes waveSlide{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ===== ABOUT ===== */
+#about{overflow:hidden;}
+.about-bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;}
+.about-text{
+  font-family:var(--font-display);font-size:clamp(20px,2.6vw,30px);
+  font-weight:400;font-style:italic;line-height:1.5;
+  color:var(--prim-white);text-align:center;letter-spacing:.01em;
+}
+.about-text p{margin-bottom:10px;}
+.about-detail{
+  font-family:var(--font-body);font-size:15px;line-height:1.9;
+  color:var(--color-ink-muted);text-align:center;
+  max-width:580px;margin:44px auto 0;
+}
+
+/* ===== DEPTH LABELS ===== */
+.depth-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;padding:5px 14px;
+  border-radius:var(--r-pill);margin-bottom:28px;
+}
+.badge-s{background:rgba(56,189,248,.12);color:var(--prim-teal-600);border:1px solid rgba(56,189,248,.2);}
+.badge-m{background:rgba(14,107,138,.28);color:var(--prim-sky-200);border:1px solid rgba(255,255,255,.1);}
+.badge-d{background:rgba(76,240,212,.1);color:var(--color-accent);border:1px solid rgba(76,240,212,.2);}
+.sec-title{
+  font-family:var(--font-display);font-size:clamp(34px,5vw,62px);
+  font-weight:800;margin-bottom:14px;
+}
+.sec-sub{font-family:var(--font-body);font-size:16px;line-height:1.85;margin-bottom:56px;max-width:460px;}
+.sec-title-dark{color:var(--prim-white);}
+.sec-sub-dark{color:var(--color-ink-muted);}
+
+/* ===== MUSIC GRID ===== */
+.music-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+@media(max-width:1024px){.music-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.music-grid{grid-template-columns:1fr;}}
+.card-art{width:100%;aspect-ratio:1;display:block;}
+/* Play overlay — injected by JS around every .card-art */
+.art-wrap{
+  position:relative;overflow:hidden;cursor:pointer;
+  border-radius:50%;
+  width:72%;aspect-ratio:1;margin:28px auto 0;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,0.18),
+    0 0 0 6px rgba(255,255,255,0.07),
+    0 8px 32px rgba(0,0,0,0.22);
+}
+/* Bubble shine — soft highlight at top-left suggesting a spherical surface */
+.art-wrap::after{
+  content:'';position:absolute;top:8%;left:14%;
+  width:36%;height:28%;
+  background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,0.38) 0%,rgba(255,255,255,0) 100%);
+  border-radius:50%;pointer-events:none;z-index:2;
+}
+.play-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(5,15,38,0.32);
+  opacity:0;transition:opacity 220ms var(--ease);
+}
+.art-wrap:hover .play-overlay{opacity:1;}
+.play-circle{
+  width:60px;height:60px;border-radius:50%;
+  background:var(--color-accent);color:var(--prim-navy-950);
+  display:flex;align-items:center;justify-content:center;
+  transform:scale(0.82);transition:transform 220ms var(--ease);
+  box-shadow:0 4px 24px rgba(76,240,212,0.5);
+}
+.art-wrap:hover .play-circle{transform:scale(1);}
+/* Persistent small play badge — always visible bottom-right */
+.play-pip{
+  position:absolute;bottom:10px;right:10px;
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(5,15,38,0.65);border:1.5px solid rgba(76,240,212,0.55);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--color-accent);
+  transition:opacity 220ms var(--ease);
+}
+.art-wrap:hover .play-pip{opacity:0;}
+.card-body{padding:20px;}
+.card-title{
+  font-family:var(--font-display);font-size:20px;font-weight:400;
+  line-height:1.3;margin-bottom:4px;
+}
+.card-artist{
+  font-family:var(--font-body);font-size:12px;font-weight:300;
+  letter-spacing:.04em;margin-bottom:12px;opacity:.7;
+}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px;}
+.tag{
+  font-family:var(--font-body);font-size:10px;letter-spacing:.06em;
+  padding:3px 9px;border-radius:var(--r-pill);
+}
+.tag-s{background:rgba(56,189,248,.14);color:var(--prim-teal-600);}
+.tag-m{background:rgba(14,107,138,.3);color:var(--prim-sky-200);}
+.tag-d{background:rgba(76,240,212,.1);color:var(--color-accent);}
+/* Shallow card */
+.card-shallow{
+  background:var(--card-shallow-bg);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.28);border-radius:var(--r-lg);
+  overflow:hidden;color:var(--prim-ink);
+  transition:transform 220ms var(--ease),box-shadow 220ms var(--ease);
+}
+.card-shallow:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(8,145,178,.18);}
+/* Mid card */
+.card-mid{
+  background:var(--card-mid-bg);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.09);border-radius:var(--r-lg);
+  overflow:hidden;color:var(--prim-white);
+  transition:transform 220ms var(--ease),box-shadow 220ms var(--ease);
+}
+.card-mid:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(6,182,212,.15);}
+/* Deep card */
+.card-deep{
+  background:var(--card-deep-bg);border:1px solid rgba(76,240,212,.16);
+  border-radius:var(--r-lg);overflow:hidden;color:var(--prim-white);
+  transition:transform 220ms var(--ease),box-shadow 220ms var(--ease);
+}
+.card-deep:hover{transform:translateY(-3px);box-shadow:0 0 32px rgba(76,240,212,.1),0 16px 40px rgba(5,15,38,.5);}
+/* Embed / play button */
+.btn-embed{
+  width:100%;padding:10px 18px;border-radius:var(--r-pill);
+  background:rgba(76,240,212,.1);border:1px solid rgba(76,240,212,.38);
+  color:var(--color-accent);font-family:var(--font-body);
+  font-size:12px;letter-spacing:.1em;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:background var(--dur-std),box-shadow var(--dur-std);
+}
+.btn-embed:hover{
+  background:rgba(76,240,212,.18);
+  animation:glow 600ms ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from{box-shadow:0 0 4px rgba(76,240,212,.1);}
+  to{box-shadow:0 0 0 3px rgba(76,240,212,.15),0 0 18px rgba(76,240,212,.2);}
+}
+/* Bioluminescent particles */
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:var(--color-accent);opacity:0;
+  animation:pDrift 6s ease-in-out infinite;
+}
+@keyframes pDrift{
+  0%,100%{opacity:0;transform:translateY(0) scale(1);}
+  30%{opacity:.55;}60%{opacity:.2;transform:translateY(-44px) scale(1.6);}
+}
+
+/* ===== FAQ ===== */
+.faq-head{
+  font-family:var(--font-display);font-size:clamp(30px,4vw,54px);
+  font-weight:800;color:var(--prim-white);
+  text-align:center;margin-bottom:56px;
+}
+.acc-item{
+  background:rgba(10,30,60,.45);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);
+  margin-bottom:10px;overflow:hidden;
+}
+.acc-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;background:transparent;border:none;cursor:pointer;
+  text-align:left;color:var(--prim-white);font-family:var(--font-display);
+  font-size:18px;font-weight:400;transition:color var(--dur-std);
+}
+.acc-btn:hover,.acc-btn[aria-expanded="true"]{color:var(--color-accent);}
+.acc-icon{
+  flex-shrink:0;width:18px;height:18px;color:currentColor;
+  transition:transform 260ms var(--ease);
+}
+.acc-btn[aria-expanded="true"] .acc-icon{transform:rotate(180deg);}
+.acc-panel{height:0;overflow:hidden;transition:height 260ms var(--ease);}
+.acc-content{
+  padding:0 22px 18px;font-family:var(--font-body);font-size:14px;
+  line-height:1.85;color:var(--color-ink-muted);
+}
+
+/* ===== CONTACT ===== */
+.contact-head{
+  font-family:var(--font-display);font-size:clamp(26px,3.5vw,50px);
+  font-weight:800;color:var(--prim-white);
+  text-align:center;margin-bottom:12px;
+}
+.contact-sub-txt{
+  text-align:center;font-size:14px;color:var(--color-ink-muted);margin-bottom:44px;
+}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:18px;}
+.flabel{
+  font-family:var(--font-body);font-size:11px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink-muted);
+}
+.finput,.ftextarea,.fselect{
+  background:rgba(10,30,60,.45);border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-md);padding:12px 15px;color:var(--prim-white);
+  font-family:var(--font-body);font-size:15px;line-height:1.5;width:100%;
+  min-height:48px;transition:border-color var(--dur-std),box-shadow var(--dur-std);
+}
+.finput:focus,.ftextarea:focus,.fselect:focus{
+  outline:none;border-color:var(--color-accent);
+  box-shadow:0 0 0 2px rgba(76,240,212,.14);
+}
+.ftextarea{min-height:120px;resize:vertical;}
+.fselect{appearance:none;cursor:pointer;}
+.fselect option{background:var(--prim-navy-900);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;}
+@media(max-width:640px){.form-row{grid-template-columns:1fr;}}
+.btn-send{
+  padding:14px 40px;border-radius:var(--r-pill);
+  background:var(--color-accent);color:var(--prim-navy-950);
+  font-family:var(--font-body);font-size:13px;font-weight:500;
+  letter-spacing:.1em;border:none;cursor:pointer;
+  transition:transform var(--dur-std) var(--ease),box-shadow var(--dur-std) var(--ease);
+}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(76,240,212,.28);}
+.btn-send:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+/* ===== FOOTER ===== */
+footer{padding:64px 0 48px;text-align:center;border-top:1px solid rgba(255,255,255,.06);}
+.foot-logo{
+  font-family:var(--font-display);font-size:22px;font-weight:300;
+  letter-spacing:.1em;color:var(--color-ink-muted);margin-bottom:10px;
+}
+.foot-logo span{color:var(--color-accent);font-weight:600;}
+.foot-tag{
+  font-family:var(--font-display);font-style:italic;font-size:15px;
+  color:var(--color-ink-subtle);margin-bottom:28px;
+}
+.foot-nav{display:flex;justify-content:center;gap:28px;list-style:none;flex-wrap:wrap;}
+.foot-nav a{
+  font-family:var(--font-body);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--color-ink-subtle);text-decoration:none;
+  transition:color var(--dur-std);
+}
+.foot-nav a:hover{color:var(--color-ink-muted);}
+.foot-copy{
+  font-family:var(--font-body);font-size:11px;
+  color:var(--color-ink-subtle);margin-top:24px;
+}
+
+/* ===== TOAST ===== */
+#toast{
+  position:fixed;bottom:28px;right:28px;z-index:500;
+  background:var(--prim-navy-900);border:1px solid rgba(76,240,212,.28);
+  border-radius:var(--r-md);padding:13px 18px;color:var(--prim-white);
+  font-family:var(--font-body);font-size:13px;
+  display:flex;align-items:center;gap:9px;
+  opacity:0;transform:translateY(10px);
+  transition:opacity var(--dur-std) var(--ease),transform var(--dur-std) var(--ease);
+  pointer-events:none;
+}
+#toast.show{opacity:1;transform:translateY(0);pointer-events:all;}
+
+/* ===== DIALOG ===== */
+.backdrop{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(5,15,38,.78);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  opacity:0;pointer-events:none;
+  transition:opacity var(--dur-std) var(--ease);
+}
+.backdrop.open{opacity:1;pointer-events:all;}
+.dialog{
+  width:100%;max-width:700px;
+  background:var(--prim-navy-900);
+  border:1px solid rgba(76,240,212,.1);border-radius:var(--r-xl);
+  padding:28px;
+  transform:translateY(28px);filter:blur(4px);
+  transition:transform 350ms var(--ease),filter 350ms var(--ease);
+}
+.backdrop.open .dialog{transform:translateY(0);filter:blur(0);}
+.dlg-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;}
+.dlg-title{font-family:var(--font-display);font-size:22px;font-weight:400;color:var(--prim-white);}
+.dlg-artist{font-family:var(--font-body);font-size:12px;color:var(--color-ink-muted);margin-top:3px;}
+.dlg-close{
+  background:transparent;border:none;color:var(--color-ink-muted);
+  cursor:pointer;padding:4px;border-radius:var(--r-sm);
+  transition:color var(--dur-std);flex-shrink:0;
+}
+.dlg-close:hover{color:var(--prim-white);}
+.dlg-embed{
+  width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);
+  overflow:hidden;background:var(--prim-navy-950);
+  border:1px solid rgba(255,255,255,.05);
+}
+.dlg-embed iframe{width:100%;height:100%;border:none;}
+.dlg-note{
+  margin-top:14px;font-family:var(--font-display);font-style:italic;
+  font-size:13px;color:var(--color-ink-subtle);text-align:center;
+}
+@media(max-width:640px){
+  .backdrop{padding:0;align-items:flex-end;}
+  .dialog{border-bottom-left-radius:0;border-bottom-right-radius:0;}
+}
+</style>
+</head>
+<body>
+
+
+<!-- ===== ENTRY OVERLAY ===== -->
+<div id="entry-overlay" role="dialog" aria-modal="true" aria-label="MeloSea loading">
+  <div class="entry-wordmark">Melo<span>Sea</span></div>
+  <div>
+    <div class="entry-counter" id="entry-counter" aria-hidden="true">0</div>
+    <div class="entry-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="entry-prog-bar">
+      <div class="entry-progress-fill" id="entry-prog-fill"></div>
+    </div>
+  </div>
+  <div class="audio-consent" id="audio-consent">
+    <button class="btn-divein" id="btn-divein" onclick="dismissEntry()">Dive In</button>
+  </div>
+</div>
+
+<!-- ===== DEPTH HUD ===== -->
+<aside id="depth-hud" aria-label="Current depth readout" aria-live="polite">
+  <div class="hud-row"><span class="hud-lbl">DEPTH </span><span id="hud-d">0m</span></div>
+</aside>
+
+<!-- ===== NAV ===== -->
+<nav aria-label="Main navigation">
+  <a class="nav-logo" href="#hero" aria-label="MeloSea — home">Melo<span>Sea</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#shallow">Explore</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== MAIN ===== -->
+<main id="main">
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero — surface">
+  <!-- Floating music notes — decorative -->
+  <span class="mnote" aria-hidden="true" style="left:7%;top:28%;font-size:28px;color:rgba(56,189,248,0.22);animation-duration:9s;animation-delay:0s;">♪</span>
+  <span class="mnote" aria-hidden="true" style="left:88%;top:42%;font-size:20px;color:rgba(76,240,212,0.18);animation-duration:12s;animation-delay:3.5s;">♫</span>
+  <span class="mnote" aria-hidden="true" style="left:72%;top:18%;font-size:16px;color:rgba(186,230,253,0.20);animation-duration:10s;animation-delay:1.8s;">♩</span>
+
+  <!-- Tier-3 hero background: looking up from beneath still ocean surface -->
+  <svg class="hero-bg-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <filter id="h-distort">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.022" numOctaves="4" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <linearGradient id="h-base" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+        <stop offset="30%" stop-color="#E0F4FB"/>
+        <stop offset="75%" stop-color="#BAE6FD"/>
+        <stop offset="100%" stop-color="#38BDF8"/>
+      </linearGradient>
+      <radialGradient id="h-ray-c" cx="50%" cy="5%" r="70%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#h-base)"/>
+    <g class="breathe" filter="url(#h-distort)" opacity="0.9">
+      <path d="M200 0 L230 900 L270 900 L248 0Z" fill="rgba(255,255,255,0.22)"/>
+      <path d="M440 0 L460 900 L495 900 L478 0Z" fill="rgba(255,255,255,0.16)"/>
+      <path d="M690 0 L712 900 L746 900 L728 0Z" fill="rgba(255,255,255,0.20)"/>
+      <path d="M940 0 L958 900 L988 900 L972 0Z" fill="rgba(255,255,255,0.14)"/>
+      <path d="M1210 0 L1224 900 L1252 900 L1240 0Z" fill="rgba(255,255,255,0.18)"/>
+    </g>
+    <ellipse cx="720" cy="-40" rx="700" ry="380" fill="url(#h-ray-c)"/>
+    <g opacity="0.28" filter="url(#h-distort)">
+      <ellipse cx="360" cy="860" rx="320" ry="28" fill="rgba(255,255,255,0.55)"/>
+      <ellipse cx="1000" cy="840" rx="280" ry="22" fill="rgba(255,255,255,0.45)"/>
+      <ellipse cx="700" cy="880" rx="400" ry="18" fill="rgba(255,255,255,0.35)"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <h1 class="hero-title">Dive in deep.</h1>
+    <p class="hero-sub">Let the music find you.</p>
+    <div class="breathing" aria-label="Breathing guide synced to wave">
+      <span class="breathe-in" aria-hidden="true">Inhale</span>
+      <span class="breathe-out" aria-hidden="true">Exhale</span>
+    </div>
+    <a class="btn-cta" href="#shallow" aria-label="Begin your descent — scroll to explore music">
+      Begin Your Descent
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Animated wave strip — sinusoidal, continuous, ~4s -->
+  <div class="wave-strip" aria-hidden="true">
+    <svg class="wave-anim" viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0 40C120 60 240 20 360 40C480 60 600 20 720 40C840 60 960 20 1080 40C1200 60 1320 20 1440 40L1440 80H0Z" fill="rgba(186,230,253,0.65)"/>
+      <path d="M0 50C180 30 310 66 450 46C590 26 710 60 850 46C990 32 1110 56 1260 42C1360 33 1420 52 1440 46L1440 80H0Z" fill="rgba(224,244,251,0.45)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-label="About MeloSea — the descent">
+  <!-- Tier-3 about background: full water column surface → deep -->
+  <svg class="about-bg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;">
+    <defs>
+      <linearGradient id="ab-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="30%" stop-color="#0891B2"/>
+        <stop offset="62%" stop-color="#0E6B8A"/>
+        <stop offset="100%" stop-color="#0A1628"/>
+      </linearGradient>
+      <filter id="ab-blur"><feGaussianBlur stdDeviation="0.5"/></filter>
+    </defs>
+    <rect width="1440" height="720" fill="url(#ab-grad)"/>
+    <ellipse cx="720" cy="30" rx="900" ry="90" fill="rgba(255,255,255,0.07)" filter="url(#ab-blur)"/>
+    <ellipse cx="720" cy="720" rx="700" ry="80" fill="rgba(5,15,38,0.45)"/>
+    <rect x="0" y="560" width="1440" height="160" fill="rgba(10,22,40,0.25)"/>
+  </svg>
+  <div class="container">
+    <div class="content-col">
+      <div class="about-text">
+        <p class="reveal">The water changes here.</p>
+        <p class="reveal" style="transition-delay:60ms">So does the music.</p>
+        <p class="reveal" style="transition-delay:120ms">Scroll down through the column. Light gives way to pressure. The surface recedes.</p>
+        <p class="reveal" style="transition-delay:180ms">Each tier holds a different sonic world — matched to where you are in the descent.</p>
+      </div>
+      <div class="about-detail reveal" style="transition-delay:240ms">
+        <p>Three zones. Shallow Waters holds the light pieces — study music, morning piano. Mid-Depth is where orchestral texture begins. The Deep is where the music has no floor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHALLOW WATERS -->
+<section id="shallow" aria-label="Shallow Waters — twenty metres">
+  <!-- Floating music notes — decorative -->
+  <span class="mnote" aria-hidden="true" style="left:5%;top:55%;font-size:22px;color:rgba(8,145,178,0.20);animation-duration:11s;animation-delay:2s;">♬</span>
+  <span class="mnote" aria-hidden="true" style="left:91%;top:32%;font-size:18px;color:rgba(56,189,248,0.18);animation-duration:8s;animation-delay:4.2s;">♪</span>
+  <!-- Tier-3 shallow background: sunlit water, sandy floor visible -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="sh-bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#BAE6FD"/>
+        <stop offset="80%" stop-color="#38BDF8" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#0891B2" stop-opacity="0.4"/>
+      </linearGradient>
+      <filter id="sh-d">
+        <feTurbulence type="turbulence" baseFrequency="0.018 0.035" numOctaves="3" seed="7"/>
+        <feDisplacementMap in="SourceGraphic" scale="14"/>
+      </filter>
+      <radialGradient id="sh-floor" cx="50%" cy="100%" r="65%">
+        <stop offset="0%" stop-color="#E8D5A0" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1440" height="800" fill="url(#sh-bg)"/>
+    <ellipse cx="720" cy="800" rx="1000" ry="130" fill="url(#sh-floor)"/>
+    <!-- Light beams -->
+    <path d="M120 0L155 800H185L158 0Z" fill="rgba(255,255,255,0.13)"/>
+    <path d="M560 0L590 800H614L598 0Z" fill="rgba(255,255,255,0.10)"/>
+    <path d="M1020 0L1048 800H1070L1055 0Z" fill="rgba(255,255,255,0.11)"/>
+    <!-- Surface ripple overlay -->
+    <g filter="url(#sh-d)" opacity="0.3">
+      <ellipse cx="350" cy="50" rx="200" ry="14" fill="rgba(255,255,255,0.6)"/>
+      <ellipse cx="900" cy="35" rx="260" ry="11" fill="rgba(255,255,255,0.5)"/>
+      <ellipse cx="1250" cy="70" rx="150" ry="9" fill="rgba(255,255,255,0.45)"/>
+    </g>
+  </svg>
+
+  <div class="container">
+    <div class="depth-badge badge-s reveal">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      ~ 20 m
+    </div>
+    <h2 class="sec-title reveal" style="color:var(--prim-ink);transition-delay:60ms">Surface sounds.</h2>
+    <p class="sec-sub reveal" style="color:var(--prim-teal-700);transition-delay:120ms">Light reaches here. The music drifts, unhurried, like morning through shallow water.</p>
+
+    <div class="music-grid">
+      <article class="card-shallow reveal" style="transition-delay:0ms">
+        <svg class="card-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luminous blue-white wash — mood art for River Flows in You">
+          <defs><filter id="ca1"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <rect width="300" height="300" fill="#E0F4FB"/>
+          <ellipse cx="120" cy="95" rx="110" ry="86" fill="#FFFFFF" opacity="0.55" filter="url(#ca1)"/>
+          <ellipse cx="210" cy="218" rx="78" ry="58" fill="#BAE6FD" opacity="0.50" filter="url(#ca1)"/>
+          <ellipse cx="72" cy="208" rx="62" ry="48" fill="#38BDF8" opacity="0.32" filter="url(#ca1)"/>
+        </svg>
+        <div class="card-body">
+          <h3 class="card-title">River Flows in You</h3>
+          <p class="card-artist">Yiruma</p>
+          <div class="card-tags">
+            <span class="tag tag-s">piano</span>
+            <span class="tag tag-s">gentle</span>
+            <span class="tag tag-s">study</span>
+          </div>
+          <button class="btn-embed" onclick="openPlayer('River Flows in You','Yiruma','https://www.youtube.com/embed/7maJOI3QMu0')" aria-label="Play River Flows in You by Yiruma"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Play</button>
+        </div>
+      </article>
+
+      <article class="card-shallow reveal" style="transition-delay:60ms">
+        <svg class="card-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luminous blue-white wash — mood art for Weightless">
+          <defs><filter id="ca2"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <rect width="300" height="300" fill="#E0F4FB"/>
+          <ellipse cx="168" cy="108" rx="106" ry="82" fill="#FFFFFF" opacity="0.55" filter="url(#ca2)"/>
+          <ellipse cx="88" cy="215" rx="74" ry="54" fill="#BAE6FD" opacity="0.50" filter="url(#ca2)"/>
+          <ellipse cx="245" cy="210" rx="66" ry="52" fill="#38BDF8" opacity="0.32" filter="url(#ca2)"/>
+        </svg>
+        <div class="card-body">
+          <h3 class="card-title">Weightless</h3>
+          <p class="card-artist">Marconi Union</p>
+          <div class="card-tags">
+            <span class="tag tag-s">ambient</span>
+            <span class="tag tag-s">calm</span>
+            <span class="tag tag-s">study</span>
+          </div>
+          <button class="btn-embed" onclick="openPlayer('Weightless','Marconi Union','https://www.youtube.com/embed/UfcAVejslrU')" aria-label="Play Weightless by Marconi Union"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Play</button>
+        </div>
+      </article>
+
+      <article class="card-shallow reveal" style="transition-delay:120ms">
+        <svg class="card-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luminous blue-white wash — mood art for On the Nature of Daylight">
+          <defs><filter id="ca3"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <rect width="300" height="300" fill="#E0F4FB"/>
+          <ellipse cx="150" cy="100" rx="108" ry="84" fill="#FFFFFF" opacity="0.55" filter="url(#ca3)"/>
+          <ellipse cx="96" cy="222" rx="76" ry="56" fill="#BAE6FD" opacity="0.50" filter="url(#ca3)"/>
+          <ellipse cx="232" cy="202" rx="64" ry="50" fill="#38BDF8" opacity="0.32" filter="url(#ca3)"/>
+        </svg>
+        <div class="card-body">
+          <h3 class="card-title">A Thousand Years</h3>
+          <p class="card-artist">Christina Perri</p>
+          <div class="card-tags">
+            <span class="tag tag-s">strings</span>
+            <span class="tag tag-s">cinematic</span>
+            <span class="tag tag-s">reflective</span>
+          </div>
+          <button class="btn-embed" onclick="openPlayer('A Thousand Years','Christina Perri','https://www.youtube.com/embed/rtOvBOTyX00')" aria-label="Play A Thousand Years by Christina Perri"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Play</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MID-DEPTH -->
+<section id="mid-depth" aria-label="Mid-Depth — two hundred metres">
+  <!-- Floating music notes — decorative -->
+  <span class="mnote" aria-hidden="true" style="left:93%;top:48%;font-size:24px;color:rgba(76,240,212,0.15);animation-duration:13s;animation-delay:1s;">♩</span>
+  <span class="mnote" aria-hidden="true" style="left:4%;top:62%;font-size:17px;color:rgba(186,230,253,0.14);animation-duration:9.5s;animation-delay:5s;">♫</span>
+  <!-- Tier-3 mid-depth background: teal, suspended particles -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="md-bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0891B2"/>
+        <stop offset="100%" stop-color="#0C2340"/>
+      </linearGradient>
+      <filter id="md-pf"><feGaussianBlur stdDeviation="1.8"/></filter>
+    </defs>
+    <rect width="1440" height="800" fill="url(#md-bg)"/>
+    <!-- Suspended particles — atmospheric perspective -->
+    <g fill="rgba(186,230,253,0.42)" filter="url(#md-pf)">
+      <circle cx="175" cy="118" r="1.5"/><circle cx="325" cy="285" r="1"/><circle cx="518" cy="178" r="2"/>
+      <circle cx="698" cy="342" r="1.5"/><circle cx="848" cy="148" r="1"/><circle cx="1018" cy="262" r="2"/>
+      <circle cx="1182" cy="380" r="1.5"/><circle cx="1385" cy="198" r="1"/><circle cx="398" cy="498" r="1.5"/>
+      <circle cx="598" cy="618" r="1"/><circle cx="798" cy="478" r="2"/><circle cx="1102" cy="558" r="1.5"/>
+      <circle cx="258" cy="698" r="1"/><circle cx="958" cy="678" r="2"/><circle cx="1318" cy="638" r="1.5"/>
+      <circle cx="88" cy="388" r="1"/><circle cx="1438" cy="488" r="1.5"/>
+    </g>
+    <rect x="0" y="640" width="1440" height="160" fill="rgba(10,22,40,0.28)"/>
+  </svg>
+
+  <div class="container">
+    <div class="depth-badge badge-m reveal">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 10h12M4 14h8M4 18h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      ~ 200 m
+    </div>
+    <h2 class="sec-title sec-title-dark reveal" style="transition-delay:60ms">Drift deeper.</h2>
+    <p class="sec-sub sec-sub-dark reveal" style="transition-delay:120ms">The light is diffuse here. Texture enters the music. Layers build beneath the surface.</p>
+
+    <div class="music-grid">
+      <article class="card-mid reveal" style="transition-delay:0ms">
+        <svg class="card-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Muted teal ink dissolve — mood art for Experience">
+          <defs>
+            <filter id="cm1"><feGaussianBlur stdDeviation="9"/></filter>
+            <radialGradient id="cm1-g" cx="45%" cy="48%" r="55%"><stop offset="0%" stop-color="#06B6D4" stop-opacity="0.42"/><stop offset="100%" stop-color="#0A1628" stop-opacity="0.95"/></radialGradient>
+          </defs>
+          <rect width="300" height="300" fill="#0C2340"/>
+          <ellipse cx="128" cy="128" rx="98" ry="78" fill="#0891B2" opacity="0.52" filter="url(#cm1)"/>
+          <ellipse cx="202" cy="198" rx="78" ry="60" fill="#06B6D4" opacity="0.35" filter="url(#cm1)"/>
+          <rect width="300" height="300" fill="url(#cm1-g)"/>
+        </svg>
+        <div class="card-body">
+          <h3 class="card-title">Experience</h3>
+          <p class="card-artist">Ludovico Einaudi</p>
+          <div class="card-tags">
+            <span class="tag tag-m">orchestral</span>
+            <span class="tag tag-m">cinematic</span>
+            <span class="tag tag-m">moving</span>
+          </div>
+          <button class="btn-embed" onclick="openPlayer('Experience','Ludovico Einaudi','https://www.youtube.com/embed/hN_q-_nGv4U')" aria-label="Play Experience by Ludovico Einaudi"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Play</button>
+        </div>
+      </article>
+
+      <article class="card-mid reveal" style="transition-delay:60ms">
+        <svg class="card-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Muted teal ink dissolve — mood art for Time">
+          <defs>
+            <filter id="cm2"><feGaussianBlur stdDeviation="9"/></filter>
+            <radialGradient id="cm2-g" cx="55%" cy="52%" r="55%"><stop offset="0%" stop-color="#06B6D4" stop-opacity="0.42"/><stop offset="100%" stop-color="#0A1628" stop-opacity="0.95"/></radialGradient>
+          </defs>
+          <rect width="300" height="300" fill="#0C2340"/>
+          <ellipse cx="170" cy="140" rx="100" ry="76" fill="#0891B2" opacity="0.52" filter="url(#cm2)"/>
+          <ellipse cx="92" cy="195" rx="76" ry="58" fill="#06B6D4" opacity="0.35" filter="url(#cm2)"/>
+          <rect width="300" height="300" fill="url(#cm2-g)"/>
+        </svg>
+        <div class="card-body">
+          <h3 class="card-title">Time</h3>
+          <p class="card-artist">Hans Zimmer</p>
+          <div class="card-tags">
+            <span class="tag tag-m">orchestral</span>
+            <span class="tag tag-m">vast</span>
+            <span class="tag tag-m">timeless</span>
+          </div>
+          <button class="btn-embed" onclick="openPlayer('Time','Hans Zimmer','https://www.youtube.com/embed/RxabLA7UQ9k')" aria-label="Play Time by Hans Zimmer"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Play</button>
+        </div>
+      </article>
+
+      <article class="card-mid reveal" style="transition-delay:120ms">
+        <svg class="card-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Muted teal ink dissolve — mood art for Arrival of the Birds">
+          <defs>
+            <filter id="cm3"><feGaussianBlur stdDeviation="9"/></filter>
+            <radialGradient id="cm3-g" cx="48%" cy="45%" r="55%"><stop offset="0%" stop-color="#06B6D4" stop-opacity="0.42"/><stop offset="100%" stop-color="#0A1628" stop-opacity="0.95"/></radialGradient>
+          </defs>
+          <rect width="300" height="300" fill="#0C2340"/>
+          <ellipse cx="145" cy="155" rx="96" ry="80" fill="#0891B2" opacity="0.52" filter="url(#cm3)"/>
+          <ellipse cx="218" cy="188" rx="74" ry="56" fill="#06B6D4" opacity="0.35" filter="url(#cm3)"/>
+          <rect width="300" height="300" fill="url(#cm3-g)"/>
+        </svg>
+        <div class="card-body">
+          <h3 class="card-title">Arrival of the Birds</h3>
+          <p class="card-artist">The Cinematic Orchestra</p>
+          <div class="card-tags">
+            <span class="tag tag-m">piano</span>
+            <span class="tag tag-m">layered</span>
+            <span class="tag tag-m">expressive</span>
+          </div>
+          <button class="btn-embed" onclick="openPlayer('Arrival of the Birds','The Cinematic Orchestra','https://www.youtube.com/embed/m0sMboGYEf0')" aria-label="Play Arrival of the Birds by The Cinematic Orchestra"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Play</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- THE DEEP -->
+<section id="deep" aria-label="The Deep — two hundred metres and beyond">
+  <!-- Floating music notes — decorative -->
+  <span class="mnote" aria-hidden="true" style="left:8%;top:35%;font-size:20px;color:rgba(76,240,212,0.12);animation-duration:14s;animation-delay:2.5s;">♪</span>
+  <span class="mnote" aria-hidden="true" style="left:87%;top:58%;font-size:15px;color:rgba(76,240,212,0.10);animation-duration:11s;animation-delay:6s;">♬</span>
+  <div class="particles" id="deep-particles" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+
+  <!-- Tier-3 deep background: near-dark, bioluminescent glow at edges -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="dp-gl" cx="8%" cy="50%" r="42%">
+        <stop offset="0%" stop-color="#4CF0D4" stop-opacity="0.065"/>
+        <stop offset="100%" stop-color="#050F26" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="dp-gr" cx="92%" cy="50%" r="42%">
+        <stop offset="0%" stop-color="#4CF0D4" stop-opacity="0.055"/>
+        <stop offset="100%" stop-color="#050F26" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="dp-glow"><feGaussianBlur stdDeviation="2.5"/></filter>
+    </defs>
+    <rect width="1440" height="800" fill="#050F26"/>
+    <rect width="1440" height="800" fill="url(#dp-gl)"/>
+    <rect width="1440" height="800" fill="url(#dp-gr)"/>
+    <!-- Sparse bioluminescent motes -->
+    <g fill="#4CF0D4" filter="url(#dp-glow)" opacity="0.45">
+      <circle cx="88" cy="198" r="1.5"/><circle cx="1352" cy="348" r="1.5"/>
+      <circle cx="198" cy="598" r="1"/><circle cx="1252" cy="178" r="1"/>
+      <circle cx="48" cy="448" r="2"/><circle cx="1402" cy="648" r="2"/>
+      <circle cx="288" cy="128" r="1"/><circle cx="1148" cy="528" r="1.5"/>
+    </g>
+  </svg>
+
+  <div class="container">
+    <div class="depth-badge badge-d reveal">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/></svg>
+      200 m +
+    </div>
+    <h2 class="sec-title sec-title-dark reveal" style="transition-delay:60ms">The deep awaits.</h2>
+    <p class="sec-sub sec-sub-dark reveal" style="transition-delay:120ms">Darkness is not empty here. The music resonates differently — vast, luminous, without floor.</p>
+
+    <div class="music-grid">
+      <article class="card-deep reveal" style="transition-delay:0ms">
+        <svg class="card-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deep indigo with faint glowing particles — mood art for Spiegel im Spiegel">
+          <defs>
+            <radialGradient id="cd1-g" cx="50%" cy="50%" r="58%"><stop offset="0%" stop-color="#0E6B8A" stop-opacity="0.22"/><stop offset="100%" stop-color="#050F26" stop-opacity="1"/></radialGradient>
+            <filter id="cd1"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <rect width="300" height="300" fill="#050F26"/>
+          <ellipse cx="150" cy="150" rx="100" ry="100" fill="url(#cd1-g)"/>
+          <g fill="#4CF0D4" filter="url(#cd1)" opacity="0.72">
+            <circle cx="78" cy="78" r="1.5"/><circle cx="202" cy="60" r="1"/><circle cx="242" cy="202" r="2"/>
+            <circle cx="60" cy="222" r="1.5"/><circle cx="162" cy="252" r="1"/>
+          </g>
+        </svg>
+        <div class="card-body">
+          <h3 class="card-title">Mirror in the Mirror</h3>
+          <p class="card-artist">Arvo Pärt</p>
+          <div class="card-tags">
+            <span class="tag tag-d">ethereal</span>
+            <span class="tag tag-d">minimal</span>
+            <span class="tag tag-d">vast</span>
+          </div>
+          <button class="btn-embed" onclick="openPlayer('Mirror in the Mirror','Arvo Pärt','https://www.youtube.com/embed/TJ6Mzvh3XCc')" aria-label="Play Mirror in the Mirror by Arvo Pärt"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Play</button>
+        </div>
+      </article>
+
+      <article class="card-deep reveal" style="transition-delay:60ms">
+        <svg class="card-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Near-black with faint aqua glow — mood art for An Ending Ascent">
+          <defs>
+            <radialGradient id="cd2-g" cx="50%" cy="44%" r="46%"><stop offset="0%" stop-color="#4CF0D4" stop-opacity="0.09"/><stop offset="100%" stop-color="#050F26" stop-opacity="1"/></radialGradient>
+            <filter id="cd2"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs>
+          <rect width="300" height="300" fill="#0A1628"/>
+          <ellipse cx="150" cy="132" rx="88" ry="88" fill="url(#cd2-g)"/>
+          <g fill="#4CF0D4" filter="url(#cd2)" opacity="0.55">
+            <circle cx="150" cy="132" r="3"/><circle cx="118" cy="108" r="1.5"/><circle cx="186" cy="154" r="1.5"/>
+            <circle cx="98" cy="180" r="1"/><circle cx="212" cy="118" r="1"/>
+          </g>
+        </svg>
+        <div class="card-body">
+          <h3 class="card-title">An Ending (Ascent)</h3>
+          <p class="card-artist">Brian Eno</p>
+          <div class="card-tags">
+            <span class="tag tag-d">ambient</span>
+            <span class="tag tag-d">electronic</span>
+            <span class="tag tag-d">infinite</span>
+          </div>
+          <button class="btn-embed" onclick="openPlayer('An Ending (Ascent)','Brian Eno','https://www.youtube.com/embed/lBWMFfJjdxQ')" aria-label="Play An Ending (Ascent) by Brian Eno"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Play</button>
+        </div>
+      </article>
+
+      <article class="card-deep reveal" style="transition-delay:120ms">
+        <svg class="card-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Midnight with sparse luminous motes — mood art for Lux Aeterna">
+          <defs><filter id="cd3"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+          <rect width="300" height="300" fill="#050F26"/>
+          <ellipse cx="150" cy="150" rx="82" ry="82" fill="rgba(14,107,138,0.12)"/>
+          <g fill="#4CF0D4" filter="url(#cd3)" opacity="0.62">
+            <circle cx="68" cy="68" r="1"/><circle cx="222" cy="88" r="2"/><circle cx="182" cy="202" r="1.5"/>
+            <circle cx="88" cy="232" r="1"/><circle cx="252" cy="172" r="1.5"/><circle cx="138" cy="48" r="1"/>
+          </g>
+        </svg>
+        <div class="card-body">
+          <h3 class="card-title">Eternal Light</h3>
+          <p class="card-artist">Clint Mansell</p>
+          <div class="card-tags">
+            <span class="tag tag-d">orchestral</span>
+            <span class="tag tag-d">cinematic</span>
+            <span class="tag tag-d">deep</span>
+          </div>
+          <button class="btn-embed" onclick="openPlayer('Eternal Light','Clint Mansell','https://www.youtube.com/embed/3GApBBMoSvg')" aria-label="Play Eternal Light by Clint Mansell"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Play</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-label="Frequently asked questions">
+  <div class="container">
+    <h2 class="faq-head reveal">Questions from the surface.</h2>
+    <div class="content-col" style="max-width:720px">
+
+      <div class="acc-item reveal" style="transition-delay:0ms">
+        <button class="acc-btn" aria-expanded="false" aria-controls="fa1">
+          How are tracks chosen?
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="fa1" class="acc-panel" role="region"><div class="acc-content">Each track is chosen by feel, not by metrics. The question is always: does this music fit the depth? Surface tracks are light enough to think beside. The deep tracks ask you to stop thinking entirely.</div></div>
+      </div>
+
+      <div class="acc-item reveal" style="transition-delay:60ms">
+        <button class="acc-btn" aria-expanded="false" aria-controls="fa2">
+          Can I suggest music?
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="fa2" class="acc-panel" role="region"><div class="acc-content">Yes. Use the contact form below and select "Suggest a Track." Include the title, artist, and which depth tier you feel it belongs to. Every suggestion drifts through. Some surface.</div></div>
+      </div>
+
+      <div class="acc-item reveal" style="transition-delay:120ms">
+        <button class="acc-btn" aria-expanded="false" aria-controls="fa3">
+          What are the depth tiers?
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="fa3" class="acc-panel" role="region"><div class="acc-content">Three tiers. Shallow Waters (~20m): light piano, study music, gentle ambience. Mid-Depth (~200m): layered and orchestral, where melody grows heavier. The Deep (200m+): where the music becomes the environment — vast, pressurized, luminous in the dark.</div></div>
+      </div>
+
+      <div class="acc-item reveal" style="transition-delay:180ms">
+        <button class="acc-btn" aria-expanded="false" aria-controls="fa4">
+          Do embeds autoplay?
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="fa4" class="acc-panel" role="region"><div class="acc-content">No. The player opens when you press "Dive In" — playback begins when you choose it. The current carries you only as far as you want to go.</div></div>
+      </div>
+
+      <div class="acc-item reveal" style="transition-delay:240ms">
+        <button class="acc-btn" aria-expanded="false" aria-controls="fa5">
+          How often is the collection updated?
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="fa5" class="acc-panel" role="region"><div class="acc-content">When the right track arrives. There is no schedule — only stillness and, occasionally, something new drifting in.</div></div>
+      </div>
+
+      <div class="acc-item reveal" style="transition-delay:300ms">
+        <button class="acc-btn" aria-expanded="false" aria-controls="fa6">
+          Is MeloSea free?
+          <svg class="acc-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="fa6" class="acc-panel" role="region"><div class="acc-content">Yes. The ocean is not something you charge admission for.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-label="Contact MeloSea">
+  <div class="container">
+    <div class="content-col">
+      <h2 class="contact-head reveal">Send a message into the deep.</h2>
+      <p class="contact-sub-txt reveal" style="transition-delay:60ms">A track to suggest. A question from the surface. Something to say.</p>
+
+      <form id="contact-form" class="reveal" style="transition-delay:120ms" novalidate onsubmit="handleForm(event)">
+        <div class="form-row">
+          <div class="fg">
+            <label class="flabel" for="fn">Name <span aria-hidden="true">*</span></label>
+            <input class="finput" type="text" id="fn" name="name" required autocomplete="name" aria-required="true" placeholder="Your name">
+          </div>
+          <div class="fg">
+            <label class="flabel" for="fe">Email <span aria-hidden="true">*</span></label>
+            <input class="finput" type="email" id="fe" name="email" required autocomplete="email" aria-required="true" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="fg">
+          <label class="flabel" for="ft">Topic <span aria-hidden="true">*</span></label>
+          <select class="fselect" id="ft" name="topic" required aria-required="true">
+            <option value="" disabled selected>Choose a current…</option>
+            <option value="suggest">Suggest a Track</option>
+            <option value="issue">Report an Issue</option>
+            <option value="hello">Say Hello</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="flabel" for="fm">Message <span aria-hidden="true">*</span></label>
+          <textarea class="ftextarea" id="fm" name="message" required aria-required="true" placeholder="What's on your mind…"></textarea>
+        </div>
+        <button type="submit" class="btn-send" id="btn-send">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer aria-label="Site footer">
+  <div class="container" style="text-align:center">
+    <div class="foot-logo">Melo<span>Sea</span></div>
+    <p class="foot-tag">Where the music has no floor.</p>
+    <ul class="foot-nav" aria-label="Footer links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#shallow">Explore</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="foot-copy">© 2026 MeloSea. All sounds, all depths.</p>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast" role="alert" aria-live="polite">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="#4CF0D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  Message sent. It drifts now.
+</div>
+
+<!-- MUSIC PLAYER DIALOG -->
+<div class="backdrop" id="player-backdrop" role="dialog" aria-modal="true" aria-labelledby="dlg-title" onclick="if(event.target===this)closePlayer()">
+  <div class="dialog" id="player-dialog">
+    <div class="dlg-hdr">
+      <div>
+        <h2 class="dlg-title" id="dlg-title">Track</h2>
+        <p class="dlg-artist" id="dlg-artist">Artist</p>
+      </div>
+      <button class="dlg-close" onclick="closePlayer()" aria-label="Close player">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="dlg-embed">
+      <iframe id="dlg-frame" src="" title="Music embed player" allow="autoplay;encrypted-media" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="dlg-note">Let the current carry you.</p>
+  </div>
+</div>
+
+<script>
+/* ===== ENTRY LOADING ===== */
+window.scrollTo(0,0);
+document.body.style.overflow='hidden';
+(function(){
+  var ctr=document.getElementById('entry-counter'),
+      fill=document.getElementById('entry-prog-fill'),
+      bar=document.getElementById('entry-prog-bar'),
+      consent=document.getElementById('audio-consent'),
+      start=performance.now(),dur=1800,val=0;
+  function tick(now){
+    var p=Math.min((now-start)/dur,1),e=1-(1-p)*(1-p),v=Math.round(e*100);
+    if(v!==val){val=v;ctr.textContent=v;fill.style.width=v+'%';bar.setAttribute('aria-valuenow',v);}
+    if(p<1){requestAnimationFrame(tick);}
+    else{ctr.textContent='100';fill.style.width='100%';
+      setTimeout(function(){consent.classList.add('show');document.getElementById('btn-divein').focus();},350);}
+  }
+  requestAnimationFrame(tick);
+})();
+
+function dismissEntry(){
+  var o=document.getElementById('entry-overlay');
+  o.classList.add('fade-out');
+  document.body.style.overflow='';
+  setTimeout(function(){
+    o.style.display='none';
+    document.getElementById('depth-hud').classList.add('show');
+    var hc=document.querySelector('.hero-content');
+    if(hc)hc.classList.add('visible');
+    var nav=document.querySelector('nav');
+    if(nav)nav.classList.add('visible');
+  },1400);
+}
+
+/* ===== SCROLL GRADIENT (requestAnimationFrame, no layout thrash) ===== */
+(function(){
+  var pending=false;
+  function update(){
+    pending=false;
+    var s=window.scrollY,m=document.documentElement.scrollHeight-window.innerHeight;
+    updateHUD(Math.min(s/Math.max(m,1),1));
+  }
+  window.addEventListener('scroll',function(){if(!pending){pending=true;requestAnimationFrame(update);}},{passive:true});
+})();
+
+/* ===== DEPTH HUD ===== */
+var hudState={d:0};
+var hudMap=[
+  {id:'hero',     d:0},
+  {id:'about',    d:10},
+  {id:'shallow',  d:20},
+  {id:'mid-depth',d:200},
+  {id:'deep',     d:1000},
+  {id:'faq',      d:1000},
+  {id:'contact',  d:1000}
+];
+var hudTimer=null;
+function updateHUD(prog){
+  var sy=window.scrollY,active=hudMap[0];
+  hudMap.forEach(function(m){
+    var el=document.getElementById(m.id);
+    if(el&&sy>=el.offsetTop-window.innerHeight*.55)active=m;
+  });
+  tweenHUD(active.d);
+}
+function tweenHUD(td){
+  clearInterval(hudTimer);
+  var steps=10,step=0,sd=hudState.d;
+  hudTimer=setInterval(function(){
+    step++;var r=step/steps;
+    hudState.d=Math.round(sd+(td-sd)*r);
+    document.getElementById('hud-d').textContent=hudState.d+'m';
+    if(step>=steps)clearInterval(hudTimer);
+  },20);
+}
+
+/* ===== SCROLL REVEAL ===== */
+(function(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var el=e.target,sibs=Array.from(el.parentElement.querySelectorAll('.reveal')),i=sibs.indexOf(el);
+        setTimeout(function(){el.classList.add('visible');},i*60);
+        obs.unobserve(el);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+})();
+
+/* ===== ACCORDION ===== */
+document.querySelectorAll('.acc-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var open=btn.getAttribute('aria-expanded')==='true';
+    document.querySelectorAll('.acc-btn').forEach(function(b){
+      b.setAttribute('aria-expanded','false');
+      var p=document.getElementById(b.getAttribute('aria-controls'));
+      if(p)p.style.height='0';
+    });
+    if(!open){
+      btn.setAttribute('aria-expanded','true');
+      var panel=document.getElementById(btn.getAttribute('aria-controls'));
+      if(panel)panel.style.height=panel.scrollHeight+'px';
+    }
+  });
+});
+
+/* ===== DIALOG ===== */
+var lastFocus=null;
+function openPlayer(title,artist,url){
+  lastFocus=document.activeElement;
+  document.getElementById('dlg-title').textContent=title;
+  document.getElementById('dlg-artist').textContent=artist;
+  document.getElementById('dlg-frame').src=url;
+  var b=document.getElementById('player-backdrop');
+  b.classList.add('open');
+  b.querySelector('.dlg-close').focus();
+  document.addEventListener('keydown',trapFocus);
+}
+function closePlayer(){
+  document.getElementById('player-backdrop').classList.remove('open');
+  document.getElementById('dlg-frame').src='';
+  document.removeEventListener('keydown',trapFocus);
+  if(lastFocus)lastFocus.focus();
+}
+function trapFocus(e){
+  if(e.key==='Escape'){closePlayer();return;}
+  if(e.key!=='Tab')return;
+  var d=document.getElementById('player-dialog'),
+      els=d.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),
+      f=els[0],l=els[els.length-1];
+  if(e.shiftKey){if(document.activeElement===f){l.focus();e.preventDefault();}}
+  else{if(document.activeElement===l){f.focus();e.preventDefault();}}
+}
+
+/* ===== FORM ===== */
+function handleForm(e){
+  e.preventDefault();
+  var btn=document.getElementById('btn-send');
+  btn.disabled=true;btn.textContent='Sending…';
+  setTimeout(function(){
+    btn.disabled=false;btn.textContent='Send Message';
+    e.target.reset();
+    var t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},4200);
+  },1100);
+}
+
+/* ===== PLAY OVERLAYS ===== */
+(function(){
+  document.querySelectorAll('.card-art').forEach(function(svg){
+    var wrap=document.createElement('div');
+    wrap.className='art-wrap';
+    svg.parentNode.insertBefore(wrap,svg);
+    wrap.appendChild(svg);
+    var overlay=document.createElement('div');
+    overlay.className='play-overlay';
+    overlay.innerHTML='<div class="play-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg></div>';
+    wrap.appendChild(overlay);
+    var pip=document.createElement('div');
+    pip.className='play-pip';
+    pip.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>';
+    wrap.appendChild(pip);
+    wrap.addEventListener('click',function(){
+      var btn=wrap.closest('article').querySelector('.btn-embed');
+      if(btn)btn.click();
+    });
+  });
+})();
+
+/* ===== DEEP PARTICLES ===== */
+(function(){
+  var c=document.getElementById('deep-particles');
+  if(!c)return;
+  for(var i=0;i<28;i++){
+    var p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.top=Math.random()*100+'%';
+    p.style.animationDelay=Math.random()*7+'s';
+    p.style.animationDuration=(3.5+Math.random()*4.5)+'s';
+    c.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>

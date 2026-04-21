@@ -1,0 +1,276 @@
+/* ============================================================
+   MeloSea Design Tokens
+   Three-layer architecture: Primitive → Semantic → Component
+   Generated: 2026-04-21
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     LAYER 1 — PRIMITIVE TOKENS (raw values, never used directly in components)
+     ---------------------------------------------------------- */
+
+  /* Color primitives — ocean depth palette */
+  --prim-sky-50:    #F0F9FF;
+  --prim-sky-100:   #E0F4FB;
+  --prim-sky-200:   #BAE6FD;
+  --prim-sky-400:   #38BDF8;
+  --prim-cyan-500:  #06B6D4;
+  --prim-teal-600:  #0891B2;
+  --prim-teal-700:  #0E6B8A;
+  --prim-navy-800:  #0C2340;
+  --prim-navy-900:  #0A1628;
+  --prim-navy-950:  #050F26;
+  --prim-aqua:      #4CF0D4;
+  --prim-white:     #FFFFFF;
+  --prim-ink:       #0F172A;
+
+  /* Typography primitives */
+  --prim-font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --prim-font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --prim-font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing primitives (4px base) */
+  --prim-space-1:   4px;
+  --prim-space-2:   8px;
+  --prim-space-3:   12px;
+  --prim-space-4:   16px;
+  --prim-space-6:   24px;
+  --prim-space-8:   32px;
+  --prim-space-12:  48px;
+  --prim-space-16:  64px;
+  --prim-space-24:  96px;
+  --prim-space-32:  128px;
+
+  /* Radius primitives */
+  --prim-radius-sm:   6px;
+  --prim-radius-md:   12px;
+  --prim-radius-lg:   20px;
+  --prim-radius-xl:   28px;
+  --prim-radius-pill: 9999px;
+
+  /* Type scale — major third (1.250) from 16px base */
+  --prim-type-xs:   10.24px;
+  --prim-type-sm:   12.8px;
+  --prim-type-base: 16px;
+  --prim-type-md:   20px;
+  --prim-type-lg:   25px;
+  --prim-type-xl:   31.25px;
+  --prim-type-2xl:  39.06px;
+  --prim-type-3xl:  48.83px;
+  --prim-type-4xl:  61.04px;
+  --prim-type-5xl:  76.29px;
+
+  /* Motion primitives */
+  --prim-ease:      cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --prim-dur-micro: 120ms;
+  --prim-dur-std:   280ms;
+  --prim-dur-expr:  500ms;
+  --prim-dur-hero:  800ms;
+  --prim-stagger:   60ms;
+
+
+  /* ----------------------------------------------------------
+     LAYER 2 — SEMANTIC TOKENS (purpose-named aliases)
+     ---------------------------------------------------------- */
+
+  /* Brand colors */
+  --color-primary:        var(--prim-teal-600);       /* sky blue / teal */
+  --color-secondary:      var(--prim-navy-950);        /* midnight navy */
+  --color-tertiary:       var(--prim-teal-700);        /* deep teal */
+  --color-accent:         var(--prim-aqua);            /* bioluminescent aqua */
+  --color-success:        var(--prim-cyan-500);
+
+  /* Surface backgrounds — depth indexed */
+  --color-surface-base:         var(--prim-sky-100);                    /* shallowest */
+  --color-surface-shallow:      var(--prim-sky-200);
+  --color-surface-mid:          var(--prim-teal-700);
+  --color-surface-deep:         var(--prim-navy-900);
+  --color-surface-abyss:        var(--prim-navy-950);                   /* deepest */
+  --color-surface-glass-shallow: rgba(255, 255, 255, 0.12);
+  --color-surface-glass-mid:     rgba(10, 30, 60, 0.45);
+
+  /* Ink (text) */
+  --color-ink-dark:    var(--prim-ink);                /* on light surfaces */
+  --color-ink-light:   var(--prim-white);              /* on dark surfaces */
+  --color-ink-muted:   rgba(255, 255, 255, 0.65);      /* secondary text on dark */
+  --color-ink-subtle:  rgba(255, 255, 255, 0.40);      /* tertiary / labels */
+
+  /* Borders — depth indexed */
+  --color-border-light:   rgba(255, 255, 255, 0.25);
+  --color-border-mid:     rgba(255, 255, 255, 0.08);
+  --color-border-deep:    rgba(76, 240, 212, 0.15);    /* glow border in deep */
+  --color-border-subtle:  rgba(0, 0, 0, 0.10);
+
+  /* Typography semantic */
+  --font-display:  var(--prim-font-display);
+  --font-body:     var(--prim-font-body);
+  --font-accent:   var(--prim-font-display);           /* italic 300 for labels */
+  --font-mono:     var(--prim-font-mono);
+
+  --type-scale-xs:  var(--prim-type-xs);
+  --type-scale-sm:  var(--prim-type-sm);
+  --type-scale-base:var(--prim-type-base);
+  --type-scale-md:  var(--prim-type-md);
+  --type-scale-lg:  var(--prim-type-lg);
+  --type-scale-xl:  var(--prim-type-xl);
+  --type-scale-2xl: var(--prim-type-2xl);
+  --type-scale-3xl: var(--prim-type-3xl);
+  --type-scale-4xl: var(--prim-type-4xl);
+  --type-scale-5xl: var(--prim-type-5xl);
+
+  --line-height-body:    1.6;
+  --line-height-display: 1.2;
+  --letter-spacing-body: 0.02em;
+  --letter-spacing-wide: 0.08em;   /* for depth labels / nav */
+  --letter-spacing-mono: 0.05em;   /* HUD readout */
+
+  /* Spacing semantic */
+  --space-xs:     var(--prim-space-1);
+  --space-sm:     var(--prim-space-2);
+  --space-md:     var(--prim-space-4);
+  --space-lg:     var(--prim-space-6);
+  --space-xl:     var(--prim-space-8);
+  --space-2xl:    var(--prim-space-12);
+  --space-3xl:    var(--prim-space-16);
+  --space-section-desktop:  112px;
+  --space-section-tablet:   72px;
+  --space-section-mobile:   56px;
+
+  /* Layout */
+  --layout-container:     1280px;
+  --layout-content:       760px;   /* readable text column */
+
+  /* Radii semantic */
+  --radius-sm:    var(--prim-radius-sm);
+  --radius-md:    var(--prim-radius-md);
+  --radius-lg:    var(--prim-radius-lg);
+  --radius-xl:    var(--prim-radius-xl);
+  --radius-pill:  var(--prim-radius-pill);
+
+  /* Motion semantic */
+  --ease:             var(--prim-ease);
+  --dur-micro:        var(--prim-dur-micro);
+  --dur-standard:     var(--prim-dur-std);
+  --dur-expressive:   var(--prim-dur-expr);
+  --dur-hero:         var(--prim-dur-hero);
+  --dur-stagger:      var(--prim-stagger);
+
+  /* Elevation / depth-indexed glass */
+  --elevation-shallow-bg:      rgba(255, 255, 255, 0.12);
+  --elevation-shallow-blur:    blur(12px);
+  --elevation-shallow-border:  1px solid rgba(255, 255, 255, 0.25);
+  --elevation-mid-bg:          rgba(10, 30, 60, 0.45);
+  --elevation-mid-blur:        blur(6px);
+  --elevation-mid-border:      1px solid rgba(255, 255, 255, 0.08);
+  --elevation-deep-bg:         var(--prim-navy-900);
+  --elevation-deep-border:     1px solid rgba(76, 240, 212, 0.15);
+
+  /* Scroll-linked gradient (updated via JS) */
+  --scroll-progress: 0;        /* 0 = surface, 1 = deep */
+  --page-gradient-top:    var(--prim-sky-100);
+  --page-gradient-bottom: var(--prim-navy-950);
+
+
+  /* ----------------------------------------------------------
+     LAYER 3 — COMPONENT TOKENS
+     ---------------------------------------------------------- */
+
+  /* Cards — shallow tier */
+  --card-shallow-bg:      var(--elevation-shallow-bg);
+  --card-shallow-blur:    var(--elevation-shallow-blur);
+  --card-shallow-border:  var(--elevation-shallow-border);
+  --card-shallow-radius:  var(--radius-lg);
+  --card-shallow-color:   var(--color-ink-dark);
+
+  /* Cards — mid-depth tier */
+  --card-mid-bg:      var(--elevation-mid-bg);
+  --card-mid-blur:    var(--elevation-mid-blur);
+  --card-mid-border:  var(--elevation-mid-border);
+  --card-mid-radius:  var(--radius-lg);
+  --card-mid-color:   var(--color-ink-light);
+
+  /* Cards — deep tier */
+  --card-deep-bg:     var(--elevation-deep-bg);
+  --card-deep-blur:   none;
+  --card-deep-border: var(--elevation-deep-border);
+  --card-deep-radius: var(--radius-lg);
+  --card-deep-color:  var(--color-ink-light);
+
+  /* Hover lift */
+  --card-hover-translate: -3px;
+  --card-hover-duration:  220ms;
+
+  /* Buttons */
+  --btn-bg:         var(--color-accent);
+  --btn-color:      var(--prim-navy-950);
+  --btn-radius:     var(--radius-pill);
+  --btn-padding-x:  var(--prim-space-8);   /* 32px */
+  --btn-padding-y:  var(--prim-space-3);   /* 12px */
+  --btn-font:       var(--font-body);
+  --btn-weight:     500;
+  --btn-tracking:   var(--letter-spacing-wide);
+
+  /* Embed trigger glow */
+  --embed-glow-color:    rgba(76, 240, 212, 0.5);
+  --embed-glow-dur:      600ms;
+
+  /* Depth HUD */
+  --hud-bg:         rgba(5, 15, 38, 0.75);
+  --hud-border:     1px solid rgba(76, 240, 212, 0.25);
+  --hud-radius:     var(--radius-md);
+  --hud-color:      var(--color-accent);
+  --hud-font:       var(--font-mono);
+  --hud-font-size:  var(--type-scale-sm);
+
+  /* Navigation */
+  --nav-bg:         rgba(5, 15, 38, 0.45);
+  --nav-blur:       blur(16px);
+  --nav-border:     1px solid rgba(255, 255, 255, 0.10);
+  --nav-color:      var(--color-ink-light);
+
+  /* Focus ring */
+  --focus-ring:     2px solid var(--color-accent);
+  --focus-offset:   2px;
+
+  /* Accordion */
+  --accordion-dur:  260ms;
+  --accordion-icon-rotate: 180deg;
+
+  /* Dialog */
+  --dialog-enter-dur:   350ms;
+  --dialog-bg:          var(--prim-navy-900);
+  --dialog-radius:      var(--radius-xl);
+
+  /* Badges */
+  --badge-shallow-bg:    rgba(56, 189, 248, 0.15);
+  --badge-shallow-color: var(--prim-teal-600);
+  --badge-mid-bg:        rgba(14, 107, 138, 0.25);
+  --badge-mid-color:     var(--prim-sky-200);
+  --badge-deep-bg:       rgba(76, 240, 212, 0.12);
+  --badge-deep-color:    var(--color-accent);
+  --badge-radius:        var(--radius-pill);
+
+  /* Progress bar (entry loader) */
+  --progress-bg:     rgba(255, 255, 255, 0.1);
+  --progress-fill:   var(--color-accent);
+  --progress-radius: var(--radius-pill);
+
+  /* Wave animation */
+  --wave-dur:        4s;
+  --wave-amplitude:  12px;
+  --wave-color:      var(--prim-sky-200);
+}
+
+/* ============================================================
+   Prefers-reduced-motion overrides
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro:      200ms;
+    --dur-standard:   200ms;
+    --dur-expressive: 200ms;
+    --dur-hero:       200ms;
+    --wave-dur:       9999s;   /* effectively pauses wave */
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "pipeline": "/animated-website",
+  "generatedAt": "2026-04-21T00:00:00Z",
+  "briefSource": "brief.txt",
+  "mcp": {
+    "stitch": "fired",
+    "firecrawl": "fired",
+    "magic": "skipped"
+  },
+  "skills": {
+    "brand": "fired",
+    "ui-ux-pro-max": "fired",
+    "design-system": "fired",
+    "design": "fell-back",
+    "ui-styling": "fell-back",
+    "nano-banana-2": "fell-back"
+  },
+  "images": {
+    "hero": "tier-3",
+    "about": "tier-3",
+    "shallow": "tier-3",
+    "mid-depth": "tier-3",
+    "deep": "tier-3",
+    "card-art-shallow-1": "tier-3",
+    "card-art-shallow-2": "tier-3",
+    "card-art-shallow-3": "tier-3",
+    "card-art-mid-1": "tier-3",
+    "card-art-mid-2": "tier-3",
+    "card-art-mid-3": "tier-3",
+    "card-art-deep-1": "tier-3",
+    "card-art-deep-2": "tier-3",
+    "card-art-deep-3": "tier-3",
+    "og-card": "tier-3"
+  },
+  "fallbackNotes": {
+    "nano-banana-2": "infsh CLI not installed on this machine",
+    "design": "google-genai package not installed; logo and icons hand-authored as inline SVG",
+    "ui-styling": "shadcn/ui components hand-authored with matching token styles",
+    "stitch": "3 screens generated (entry, shallow, mid-depth); code not extractable from output format — sections hand-authored using Step 3 tokens",
+    "magic": "No 21st.dev component explicitly requested in brief"
+  }
+}
